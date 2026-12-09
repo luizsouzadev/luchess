@@ -1,0 +1,6 @@
+import fs from 'node:fs';import assert from 'node:assert/strict';import {Chess} from '../dist/assets/chess.js';import {selectDaily,dailyCount} from '../dist/daily-games.js';
+const catalog=JSON.parse(fs.readFileSync(new URL('../dist/assets/daily/index.json',import.meta.url)));assert.equal(catalog.length,500);assert.equal(dailyCount,500);assert.equal(new Set(catalog.map(g=>g.white+'|'+g.black+'|'+g.date)).size,500);
+for(const g of catalog){const data=JSON.parse(fs.readFileSync(new URL('../dist/assets/daily/'+g.id+'.json',import.meta.url)));const c=new Chess();c.loadPgn(data.pgn);assert.equal(c.history().length,data.plies);}
+const requested=[];globalThis.fetch=async path=>{requested.push(path);return{ok:true,json:async()=>JSON.parse(fs.readFileSync(new URL('../dist/'+path,import.meta.url)))}};
+const a=await selectDaily(new Date('2026-10-12T03:00:00Z'));const same=await selectDaily(new Date('2026-10-13T02:59:59Z'));const next=await selectDaily(new Date('2026-10-13T03:00:00Z'));assert.equal(a.game.id,same.game.id);assert.notEqual(a.game.id,next.game.id);assert.equal(requested.filter(x=>x.endsWith('index.json')).length,1);assert.equal(requested.filter(x=>!x.endsWith('index.json')).length,3);
+console.log('500 PGNs válidos e únicos; troca à meia-noite de Fortaleza; só o PGN escolhido é carregado.');

@@ -1,0 +1,13 @@
+{
+  "name": "luchess",
+  "version": "1.0.0",
+  "type": "module",
+  "private": true,
+  "dependencies": {
+    "chess.js": "1.4.0",
+    "stockfish": "17.1.0"
+  },
+  "scripts": {
+    "test": "node tests/classification.test.mjs"
+  }
+}

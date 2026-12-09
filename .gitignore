@@ -1,0 +1,4 @@
+node_modules/
+.openai/*.local.*
+.openai/hosting.json
+.DS_Store

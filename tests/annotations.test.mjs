@@ -1,0 +1,14 @@
+import fs from 'node:fs';import vm from 'node:vm';import assert from 'node:assert/strict';
+const app=fs.readFileSync(new URL('../dist/app.js',import.meta.url),'utf8');const code=app.slice(app.indexOf('function boardPoint('),app.indexOf('function updateCoach('));
+const events={},boardEvents={},overlay={innerHTML:''};let targetSquare='';
+const square=s=>({closest:()=>({dataset:{square:s}})});
+const context={annotations:[],drawing:null,flipped:false,$:id=>id==='board'?{addEventListener:(k,f)=>boardEvents[k]=f}:overlay,document:{addEventListener:(k,f)=>events[k]=f,elementFromPoint:()=>square(targetSquare)},window:{addEventListener:()=>{}}};
+vm.createContext(context);vm.runInContext(code,context);
+const draw=(from,to)=>{boardEvents.pointerdown({button:2,target:square(from),preventDefault(){}});boardEvents.pointermove({target:square(to)});targetSquare=to;events.pointerup({button:2,clientX:0,clientY:0});};
+draw('e2','e4');assert.equal(context.annotations.length,1);assert.match(overlay.innerHTML,/polyline/);
+draw('g1','f3');assert.equal(context.annotations.length,2);assert.match(overlay.innerHTML,/650,750 650,550 586.4,550/);
+draw('e2','e4');assert.equal(context.annotations.length,1);
+draw('d4','d4');assert.match(overlay.innerHTML,/circle/);
+context.flipped=true;context.renderAnnotations();assert.match(overlay.innerHTML,/150,50 150,250 213.6,250/);
+boardEvents.pointerdown({button:0,target:square('a1')});assert.equal(context.annotations.length,0);assert.equal(overlay.innerHTML,'');
+console.log('6 verificações de setas passaram: arrastar, múltiplas, cavalo, repetir, inverter e limpar.');
