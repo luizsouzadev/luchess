@@ -4,7 +4,7 @@ Revisão de partidas gratuita em português. Aplicação estática com Stockfish
 
 ## Executar
 
-Sirva a pasta `dist` por HTTP, por exemplo `python3 -m http.server 4173 --directory dist`. A publicação usa Sites e `.openai/hosting.json`.
+Sirva a pasta `dist` por HTTP, por exemplo `python3 -m http.server 4173 --directory dist`. A publicação usa GitHub Pages e publica `dist` pelo fluxo `.github/workflows/pages.yml`; veja `DEPLOY.md`.
 
 ## Funcionalidades
 

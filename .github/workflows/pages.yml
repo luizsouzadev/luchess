@@ -21,8 +21,11 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     runs-on: ubuntu-latest
     steps:
-      - name: Baixar o projeto
-        uses: actions/checkout@v4
+      - name: Baixar os arquivos do projeto
+        run: |
+          curl -fsSL "https://api.github.com/repos/${GITHUB_REPOSITORY}/tarball/${GITHUB_REF_NAME}" -o /tmp/luchess-source.tar.gz
+          tar -xzf /tmp/luchess-source.tar.gz --strip-components=1
+          test -f dist/index.html
 
       - name: Configurar GitHub Pages
         uses: actions/configure-pages@v5
